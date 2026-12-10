@@ -39,7 +39,7 @@ jobs:
           else
             echo "published=false" >> "$GITHUB_OUTPUT"
           fi
-      - uses: mymindstorm/setup-emsdk@v14
+      - uses: mymindstorm/setup-emsdk@v16
         if: steps.check.outputs.published != 'true'
         with:
           version: 6.0.13
