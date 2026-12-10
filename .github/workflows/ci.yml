@@ -34,11 +34,11 @@ jobs:
   wasm:
     strategy:
       matrix:
-        node: [22, 24]
+        node: [22, 24, 26]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: mymindstorm/setup-emsdk@v16
+      - uses: emscripten-core/setup-emsdk@v16
         with:
           version: 6.0.13
       - uses: actions/setup-node@v7
