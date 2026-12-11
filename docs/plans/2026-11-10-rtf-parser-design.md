@@ -772,9 +772,12 @@ const view = mount(doc, containerElement, options); // browser: sets innerHTML, 
 - Tests: `node:test` runs every fixture through the wasm and compares the
   JSON with the committed golden, byte for byte after canonical
   formatting, so the wasm and the native build must agree.
-- CI: build the wasm on Linux with emsdk, run the tests, publish on a
-  `v*` tag with provenance. Publishing needs an npm token in the
-  repository secrets (Massimo's).
+- CI: build the wasm on Linux with emsdk and run the tests. On a `v*` tag,
+  stage the package on npm with provenance. The workflow signs in through
+  npm's trusted publishing, so the repository stores no npm token. A staged
+  version is not public. Massimo makes it public with `npm stage approve`
+  and his two-factor code (Massimo, 2026-12-10: CI stages, he approves).
+  Version 0.1.0 was published by hand.
 
 ## the-stats-duck integration
 

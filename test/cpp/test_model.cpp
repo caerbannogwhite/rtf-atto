@@ -42,7 +42,7 @@ static void blocks_and_inlines_nest() {
 
 static void version_string() {
   CHECK(std::strcmp(rtf::version(), RTF_ATTO_VERSION) == 0);
-  CHECK(std::strcmp(rtf::version(), "0.1.0") == 0);
+  CHECK(std::strcmp(rtf::version(), "0.1.1") == 0);
 }
 
 int main() {

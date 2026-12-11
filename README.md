@@ -132,13 +132,25 @@ and is never committed.
 ## Releasing
 
 The version lives in `js/package.json`, in `include/rtf/version.hpp` and in the
-`rtf_version()` string, and a test pins the three to the same text. A release
+`rtf_version()` string, and a test pins the three to the same text.
+`CMakeLists.txt`, `js/package-lock.json` and one check in
+`test/cpp/test_model.cpp` hold the same text. A release
 is a plain tag `vX.Y.Z` on `main`. The codename goes in the title of the
 GitHub release, not in the version, because npm reads a suffix such as
-`-mortician` as a pre-release that `^` ranges skip. The first version of the
-package is published by hand from `js` with `npm publish`. After that the
-`publish` workflow publishes every tag with provenance through npm's trusted
-publishing. A tag whose version is already on npm publishes nothing.
+`-mortician` as a pre-release that `^` ranges skip.
+
+Version 0.1.0 was published by hand from `js` with `npm publish`. From 0.1.1
+on, the `publish` workflow builds every tag and stages it on npm with
+provenance. It signs in through npm's trusted publishing, so the repository
+holds no npm token. A staged version is not public. The owner lists the
+staged versions with `npm stage list rtf-atto` and looks at one with
+`npm stage view <stage-id>`. `npm stage approve <stage-id>` asks for a
+two-factor code and makes the version public. A tag whose version is already
+on npm stages nothing.
+
+The owner sets the trusted publisher once, with the stage permission only:
+
+    npm trust github rtf-atto --file publish.yml --repository caerbannogwhite/rtf-atto --allow-stage-publish
 
 ## Status
 

@@ -9,7 +9,7 @@ jobs:
         os: [ubuntu-latest, macos-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Configure
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
       - name: Build
@@ -23,7 +23,7 @@ jobs:
       RTF_MUTATIONS: "2000"
       RTF_LARGE_SECONDS: "240"
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - name: Configure
         run: cmake -S . -B build -DRTF_SANITIZE=ON -DCMAKE_BUILD_TYPE=Debug
       - name: Build
@@ -34,11 +34,11 @@ jobs:
   wasm:
     strategy:
       matrix:
-        node: [22, 24]
+        node: [22, 24, 26]
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: mymindstorm/setup-emsdk@v16
+      - uses: actions/checkout@v7
+      - uses: emscripten-core/setup-emsdk@v16
         with:
           version: 6.0.13
       - uses: actions/setup-node@v7
